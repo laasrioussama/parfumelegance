@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À PROPOS | MAISON ÉLÉGANCE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@200;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./about.css">
+    
+    <style>
+        :root { --gold: #c5a059; --glass: rgba(0, 0, 0, 0.6); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Background Cinematic --- */
+        .bg-overlay {
+            position: fixed; inset: 0;
+            background-image: url('image/parfum\ 29.jpg');
+            background-size: cover; background-position: center;
+            filter: blur(15px) brightness(0.2);
+            z-index: -2;
+        }
+
+        .vignette {
+            position: fixed; inset: 0;
+            background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.9) 100%);
+            z-index: -1;
+        }
+
+        /* --- Content Layout --- */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 10vw, 5rem);
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: var(--gold);
+            opacity: 0; transform: translateY(30px);
+            animation: fadeInUp 1.5s forwards;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(197, 160, 89, 0.1);
+            padding: 50px;
+            border-radius: 4px;
+            margin-top: 50px;
+            opacity: 0;
+            transition: 1.5s all ease;
+        }
+
+        .glass-card.show { opacity: 1; transform: translateY(0); }
+
+        .story-text {
+            font-size: 1.1rem;
+            font-weight: 200;
+            letter-spacing: 1px;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        .gold-divider {
+            width: 50px; height: 1px;
+            background: var(--gold);
+            margin: 30px auto;
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .footer-link {
+            margin-top: 50px;
+            display: inline-block;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 3px;
+            font-size: 0.8rem;
+            border-bottom: 1px solid var(--gold);
+            padding-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+    <div class="vignette"></div>
+
+    <div class="container">
+        <h1 class="hero-title">L'Héritage</h1>
+        
+        <div class="glass-card" id="card1">
+            <p style="color: var(--gold); letter-spacing: 5px; font-size: 0.7rem; margin-bottom: 20px;">NOTRE HISTOIRE</p>
+            <p class="story-text">
+                Née de la passion pour l'élégance intemporelle, notre maison s'efforce de créer des expériences sensorielles uniques. Chaque détail est pensé pour refléter le luxe et la distinction.
+            </p>
+            <div class="gold-divider"></div>
+            <p class="story-text">
+                Nous ne vendons pas seulement des produits, nous partageons un art de vivre. Un équilibre parfait entre tradition et modernité.
+            </p>
+        </div>
+
+        <div class="glass-card" id="card2" style="margin-top: 30px;">
+            <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; margin-bottom: 15px;">La Qualité Avant Tout</h2>
+            <p class="story-text">
+                Tous nos articles sont sélectionnés avec une rigueur absolue pour garantir une satisfaction totale à notre clientèle exigeante.
+            </p>
+        </div>
+
+        <a href="index.html" class="footer-link">RETOUR À LA BOUTIQUE</a>
+    </div>
+
+
+<div class="glass-card" id="contact-section">
+    <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; margin-bottom: 20px; color: var(--gold);">Entrer en Contact</h2>
+    <p class="story-text">
+        Une question ? Un besoin particulier ? Notre équipe est à votre entière disposition pour vous accompagner.
+    </p>
+    
+    <a href="https://wa.me/212607897541" class="whatsapp-btn">
+        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.438 9.889-9.886.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.89 4.44-9.894 9.888-.002 2.225.584 4.307 1.696 6.13l-.997 3.646 3.795-.98zm11.381-4.577c-.307-.153-1.815-.896-2.096-.998-.281-.102-.485-.153-.689.153-.204.306-.791.998-.969 1.204-.178.205-.357.23-.664.077-.307-.153-1.297-.478-2.471-1.527-.912-.812-1.528-1.815-1.707-2.122-.178-.306-.019-.471.134-.624.138-.138.307-.356.46-.535.153-.178.204-.306.307-.51.102-.204.051-.382-.026-.535-.077-.153-.689-1.658-.944-2.27-.249-.597-.501-.515-.689-.525l-.587-.01c-.204 0-.536.077-.816.382-.281.306-1.072 1.046-1.072 2.551 0 1.505 1.098 2.959 1.251 3.163.153.204 2.156 3.293 5.223 4.617.73.314 1.298.502 1.742.643.733.233 1.4.2 1.928.122.588-.087 1.815-.74 2.071-1.455.255-.715.255-1.327.178-1.455-.077-.128-.281-.204-.588-.357z"/></svg>
+        DISCUTER SUR WHATSAPP
+    </a>
+</div>
+
+
+
+
+
+
+    <script>
+        // Animation simple au scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.glass-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+
+
+
+
+
+
+
+</body>
+<script src="./about.js"></script>
+</html>

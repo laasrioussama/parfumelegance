@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE PARFUM | Boutique Officielle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="./produit.css">
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;700;900&display=swap');
+
+        :root {
+            --gold: #d4af37;
+            --dark: #050505;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--dark);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Background Flou Dynamique */
+        #dynamic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+            filter: blur(80px) brightness(0.3);
+            transform: scale(1.1);
+            z-index: -2;
+            transition: background-image 1.5s ease-in-out;
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glassmorphism UX */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: fixed;
+            top: 0; width: 100%; z-index: 100;
+        }
+
+        .perfume-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 10vw, 6rem);
+            line-height: 0.9;
+        }
+
+        .btn-whatsapp {
+            background: white;
+            color: black;
+            padding: 20px 40px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            border-radius: 5px;
+            display: inline-block;
+            transition: 0.4s;
+            box-shadow: 0 10px 30px rgba(255,255,255,0.1);
+        }
+
+        .btn-whatsapp:hover {
+            background: var(--gold);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .floating-bottle {
+            max-width: 80%;
+            filter: drop-shadow(0 20px 50px rgba(0,0,0,0.9));
+            animation: float 6s ease-in-out infinite;
+            transition: all 1s ease;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-30px) rotate(2deg); }
+        }
+
+        .product-card {
+            cursor: pointer;
+            transition: 0.4s;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .product-card:hover {
+            border-color: var(--gold);
+            background: rgba(255,255,255,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="dynamic-bg"></div>
+
+
+
+    <nav class="ultra-nav">
+    <div class="nav-wrapper">
+        <div class="nav-left">
+            <a href="index.html" class="nav-link"><span>01.</span> Home</a>
+            <a href="produit.html" class="nav-link"><span>02.</span> Collection</a>
+        </div>
+        
+        <div class="nav-center">
+            <a href="/" class="main-logo">L'Elegance</a>
+        </div>
+        
+        <div class="nav-right">
+            <a href="contact.html" class="nav-link">Contact</a>
+            <a href="panier.html" class="cart-trigger">
+                <span class="cart-txt">Panier</span>
+                <span class="cart-count">0</span>
+            </a>
+        </div>
+    </div>
+</nav>
+
+    
+    <main id="main-content">
+        <section class="min-h-screen flex items-center justify-center pt-20">
+            <div class="container mx-auto grid md:grid-cols-2 gap-10 items-center px-10">
+                
+                <div class="reveal order-2 md:order-1">
+                    <span id="p-category" class="text-gold font-bold tracking-[0.5em] text-xs uppercase">Collection Privée</span>
+                    <h1 id="p-title" class="perfume-title my-6 uppercase">Royal Oud</h1>
+                    <p id="p-desc" class="text-gray-400 font-light text-lg max-w-md mb-8 italic">
+                        Une fragrance mystérieuse qui révèle la puissance du bois de Oud.
+                    </p>
+                <div class="text-4xl font-light mb-10">
+                        <span id="p-price">299</span>.00 DH
+                    
+                         </div>
+                        
+            <button onclick="addToCart(event, currentProduct.id)" class="btn-add-cart">
+                AJOUTER AU PANIER
+            </button>
+                </div>
+                 
+
+
+                      
+                <div class="reveal order-1 md:order-2 flex justify-center">
+                    <img id="p-img" src="image/parfum 90.jpg" alt="Bottle" class="floating-bottle">
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-10">
+            <h2 class="reveal text-center text-4xl font-serif mb-16">Découvrir la Collection</h2>
+            <div id="product-list" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                </div>
+        </section>
+ 
+    </main>
+
+   
+
+
+
+
+
+    <div class="luxury-marquee">
+    <div class="marquee-content">
+        <span>Livraison Gratuite •</span>
+        <span>Paiement Sécurisé •</span>
+        <span>Dior •</span>
+        <span>Prada •</span>
+        <span>Gucci •</span>
+        <span>Intence •</span>
+        <span>Sauvage •</span>
+        <span>Élégance Moderne •</span>
+        <span>Parfumerie de Luxe •</span>
+        <span>Chanel •</span>
+        <span>Livraison Gratuite •</span>
+        <span>Paiement Sécurisé •</span>
+        <span>Dior •</span>
+        <span>Prada •</span>
+        <span>Gucci •</span>
+        <span>Intence •</span>
+        <span>Sauvage •</span>
+        <span>Élégance Moderne •</span>
+        <span>Parfumerie de Luxe •</span>
+        <span>Chanel •</span>
+    </div>
+</div>
+     
+
+
+
+<footer class="luxury-footer">
+    <footer class="luxury-footer luxury-reveal">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <h2 class="footer-logo">ÉLÉGANCE</h2>
+            <p class="footer-slogan">L'EXCELLENCE DE LA HAUTE PARFUMERIE.</p>
+        </div>
+
+        <div class="footer-links-container">
+            <div class="footer-column">
+                <h3>DÉCOUVRIR</h3>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="produit.html">Collection</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>ASSISTANCE</h3>
+                <ul class="assistance-links">
+                    <li onclick="openM('modal-livraison')">Livraison & Retours</li>
+                    <li onclick="openM('modal-faq')">FAQ</li>
+                    <li onclick="openM('modal-propos')">À propos de nous</li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>SUIVEZ-NOUS</h3>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/laasri__oussama/"><i class="fab fa-instagram"></i></a>
+                    <a href=" https://wa.me/212607897541"><i class="fab fa-whatsapp"></i></a>
+                      <a href="https://www.facebook.com/ParfemerieElegance?_rdc=2&_rdr#"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 ÉLÉGANCE PARFUMS. Fait avec passion au Maroc.</p>
+    </div>
+
+
+    
+   
+
+
+</footer>
+
+
+<div class="floating-cart" onclick="toggleCartSidebar()">
+    <div class="cart-icon-wrapper">
+        <i class="fas fa-shopping-bag"></i> <span id="floating-cart-count" class="cart-badge">0</span>
+    </div>
+</div>
+
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <h3>Votre Panier</h3>
+        <button onclick="toggleCartSidebar()" class="close-sidebar">&times;</button>
+    </div>
+    <div id="sidebar-cart-items" class="cart-items">
+        <!-- Cart items will be loaded here -->
+    </div>
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="sidebar-total">0.00 DH</span>
+        </div>
+        <button onclick="window.location.href='panier.html'" class="btn-checkout">Voir le Panier</button>
+    </div>
+</div>
+
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCartSidebar()"></div>
+
+
+
+
+
+<div id="modal-livraison" class="luxury-modal">
+    <div class="modal-card">
+        <span class="close-luxury" onclick="closeAllModals()">&times;</span>
+        
+        <div class="modal-icon animate-icon">
+            <i class="fas fa-shipping-fast"></i>
+        </div>
+        
+        <h2 class="modal-title-style">Livraison Prestige</h2>
+        <div class="modal-divider"></div>
+        <p class="modal-body-style">
+            Expédition sécurisée sous 24h/48h. Service de livraison  gratuit
+        </p>
+        <button class="modal-btn" onclick="closeAllModals()">D'ACCORD</button>
+    </div>
+</div>
+
+<div id="modal-faq" class="luxury-modal">
+    <div class="modal-card">
+        <span class="close-luxury" onclick="closeAllModals()">&times;</span>
+        <div class="modal-icon"><i class="fas fa-question-circle"></i></div>
+        <h2 class="modal-title-style">Questions (FAQ)</h2>
+        <p class="modal-body-style">
+            Tous nos parfums sont 100% authentiques. Le paiement se fait en espèces à la livraison après vérification de votre colis
+        </p>
+        <button class="modal-btn" onclick="closeAllModals()">D'ACCORD</button>
+    </div>
+</div>
+
+<div id="modal-propos" class="luxury-modal">
+    <div class="modal-card">
+        <span class="close-luxury" onclick="closeAllModals()">&times;</span>
+        <div class="modal-icon"><i class="fas fa-crown"></i></div>
+        <h2 class="modal-title-style">ELEGANCE PARFUMERIE</h2>
+        <p class="modal-body-style">
+            L’ÉLÉGANCE est votre destination de luxe pour la haute parfumerie au Maroc. Nous offrons l'excellence et la distinction depuis 2026
+        </p>
+        <button class="modal-btn" onclick="closeAllModals()">D'ACCORD</button>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+</body>
+<script src="./produit.js"></script>
+<script src="./parfum.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div id="cart-toast" class="cart-toast">
+    <div class="toast-content">
+        <div class="toast-img-box">
+            <img id="toast-img" src="" alt="">
+        </div>
+        <div class="toast-text">
+            <h4>Produit Ajouté !</h4>
+            <p id="toast-name">Nom du Parfum</p>
+        </div>
+        <div class="toast-icon">✅</div>
+    </div>
+    <div class="toast-progress"></div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</html>

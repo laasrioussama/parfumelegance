@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | ÉLÉGANCE PARFUMERIE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./check.css">
+ 
+
+    
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --black: #050505;
+            --dark-grey: #0a0a0a;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: var(--black); 
+            color: white; 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- 1. HERO SECTION (FLOU BACKGROUND) --- */
+        .checkout-hero {
+            height: 80vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-bg-image {
+            position: absolute;
+            inset: 0;
+            background: url('image/parfum\ 14.jpg') center/cover;
+            filter: blur(10px) brightness(0.3); /* L-effect dial flou */
+            transform: scale(1.1);
+            z-index: 1;
+        }
+
+        .hero-text {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            background: linear-gradient(to bottom, #fff, var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 1.4rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 300;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            animation: bounce 2s infinite;
+            color: var(--gold);
+            font-size: 1.5rem;
+        }
+
+        /* --- 2. FORM SECTION (SCROLL REVEAL) --- */
+        .checkout-main {
+            padding: 100px 0;
+            background: linear-gradient(to bottom, var(--black), #000);
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+        }
+
+        /* Reveal Animation Styles */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 1.2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .form-card {
+            background: var(--dark-grey);
+            padding: 40px;
+            border-radius: 25px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .form-card h3 { margin-bottom: 30px; font-size: 1.5rem; color: var(--gold); }
+
+        .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .field { margin-bottom: 25px; }
+        .field label { display: block; font-size: 0.75rem; text-transform: uppercase; color: #777; margin-bottom: 10px; letter-spacing: 1px; }
+        
+        input, select, textarea {
+            width: 100%;
+            background: #000;
+            border: 1px solid #222;
+            padding: 18px;
+            border-radius: 12px;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus { border-color: var(--gold); }
+
+        .summary-card {
+            background: var(--dark-grey);
+            padding: 30px;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.05);
+            height: fit-content;
+            position: sticky;
+            top: 40px;
+        }
+
+        .btn-confirm {
+            width: 100%;
+            padding: 22px;
+            background: var(--gold);
+            border: none;
+            border-radius: 15px;
+            color: black;
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: 0.4s;
+        }
+
+        .btn-confirm:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px var(--gold-glow);
+        }
+
+        /* --- 3. FOOTER --- */
+        .luxury-footer {
+            padding: 100px 0 40px;
+            text-align: center;
+            border-top: 1px solid #111;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            letter-spacing: 12px;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .social-icons a { color: #555; font-size: 1.5rem; transition: 0.3s; }
+        .social-icons a:hover { color: var(--gold); }
+
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-10px);} 60% {transform: translateY(-5px);} }
+        
+        @media (max-width: 768px) {
+            .checkout-grid { grid-template-columns: 1fr; }
+            .hero-text h1 { font-size: 2.2rem; }
+            .input-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="checkout-hero">
+        <div class="hero-bg-image"></div>
+        <div class="hero-text">
+            <h1>Bienvenue Chez Élegance Parfumerie</h1>
+            <p>Confirmer Votre Commande</p>
+        </div>
+        <div class="scroll-hint"><i class="fas fa-chevron-down"></i></div>
+    </section>
+
+    <section class="checkout-main">
+        <div class="container">
+            <div class="checkout-grid">
+                
+                <div class="form-card reveal">
+                    <h3>Détails de Livraison</h3>
+                    <form id="orderForm">
+                        <div class="input-row">
+                            <div class="field">
+                                <label>Nom Complet</label>
+                                <input type="text" id="nom" placeholder="Entrez votre nom">
+                            </div>
+                            <div class="field">
+                                <label>Téléphone</label>
+                                <input type="tel" id="telephone" placeholder="06 00 00 00 00">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label>Ville</label>
+                            <input type="text" id="ville" placeholder="Ex: Casablanca">
+                        </div>
+                        <div class="field">
+                            <label>Adresse Complète</label>
+                            <textarea id="adresse" rows="3" placeholder="Quartier, N° de rue, Immeuble..."></textarea>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="summary-card reveal">
+                    <h3 style="color:white; margin-bottom: 20px;">Votre Panier</h3>
+                    <div id="cart-summary">
+                        <!-- Cart items will be loaded here dynamically -->
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span style="color:#666">Sous-total</span>
+                            <span id="subtotal">0.00 DH</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; color: #2ecc71;">
+                            <span>Livraison</span>
+                            <span>GRATUITE</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 20px; font-size: 1.4rem; font-weight: 800; border-top: 1px solid #333; padding-top: 15px;">
+                            <span>TOTAL</span>
+                            <span id="total">0.00 DH</span>
+                        </div>
+                    </div>
+                    
+                    
+                    <button class="btn-confirm" onclick="submitOrder()">Confirmer la Commande</button>
+
+     
+
+                    <p style="text-align: center; color: #444; font-size: 0.7rem; margin-top: 15px;">
+                        <i class="fas fa-lock"></i> Paiement 100% sécurisé à la livraison
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+
+
+    </section>
+
+    <footer class="luxury-footer reveal">
+        <div class="container">
+            <h2 class="footer-logo">ÉLÉGANCE</h2>
+            <p style="color: #666; letter-spacing: 3px; text-transform: uppercase; font-size: 0.8rem;">Haute Parfumerie Marocaine</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p style="color: #333; font-size: 0.7rem;">&copy; 2026 ÉLÉGANCE PARFUMERIE • Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal-backdrop" style="display: none;">
+        <div class="success-card">
+            <div class="modal-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2 class="modal-title">Merci pour votre visite !</h2>
+            <p class="modal-message">
+                Nous avons bien reçu votre commande. Nous allons vous appeler sous peu pour confirmation.
+            </p>
+            <button class="modal-btn" onclick="closeModal()">D'ACCORD</button>
+        </div>
+    </div>
+
+    <script>
+        // JS Dial Scroll Reveal (Bach dakchi itla3 b chwiya)
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        // Initial check
+        reveal();
+
+        // Checkout functionality
+        function loadCheckoutCart() {
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            const cartSummary = document.getElementById("cart-summary");
+            const subtotalElement = document.getElementById("subtotal");
+            const totalElement = document.getElementById("total");
+
+            if (cart.length === 0) {
+                cartSummary.innerHTML = '<p style="text-align: center; color: #666;">Votre panier est vide.</p>';
+                subtotalElement.textContent = '0.00 DH';
+                totalElement.textContent = '0.00 DH';
+                return;
+            }
+
+            let subtotal = 0;
+            cartSummary.innerHTML = '';
+
+            cart.forEach((item) => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+
+                const itemElement = document.createElement('div');
+                itemElement.style.cssText = 'display: flex; justify-content: space-between; border-bottom: 1px solid #222; padding-bottom: 15px; margin-bottom: 15px;';
+                itemElement.innerHTML = `
+                    <span>${item.name} (x${item.quantity})</span>
+                    <span style="color:var(--gold)">${itemTotal.toFixed(2)} DH</span>
+                `;
+                cartSummary.appendChild(itemElement);
+            });
+
+            subtotalElement.textContent = subtotal.toFixed(2) + ' DH';
+            totalElement.textContent = subtotal.toFixed(2) + ' DH';
+        }
+
+
+
+        // Load cart on page load
+        document.addEventListener("DOMContentLoaded", function () {
+            loadCheckoutCart();
+        });
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+
+
+<div id="errorModal" class="modal-backdrop">
+    <div class="error-card">
+        <div class="error-icon">!</div>
+        <h2 style="color: #fff; font-family: 'Playfair Display', serif;">Oups !</h2>
+        <p style="color: #aaa; margin-bottom: 25px;">Certains champs sont vides. Pourriez-vous les compléter ?</p>
+        <button class="error-btn" onclick="closeErrorModal()">Je complète</button>
+    </div>
+</div>
+
+
+
+
+<script src="./check.js"></script>
+</html>

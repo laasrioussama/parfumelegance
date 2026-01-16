@@ -1,0 +1,1268 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@200;700&display=swap');
+
+.ultra-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, transparent 100%);
+    /* Animation de dkhla: Fade + Scale */
+    animation: navEntrance 1.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+@keyframes navEntrance {
+    from { opacity: 0; transform: translateY(-20px) scaleX(0.9); }
+    to { opacity: 1; transform: translateY(0) scaleX(1); }
+}
+
+.nav-wrapper {
+    width: 95%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+}
+
+/* Style dial l-Logo */
+.main-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    letter-spacing: 8px;
+    font-weight: 900;
+    color: #fff;
+    text-decoration: none;
+    transition: letter-spacing 0.6s ease;
+}
+
+.main-logo:hover {
+    letter-spacing: 12px; /* Kat-t7ell fach t-hoveri */
+    color: #c5a059;
+}
+
+/* Navigation Links Effect */
+.nav-link {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin: 0 25px;
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+.nav-link span {
+    font-size: 8px;
+    color: #c5a059;
+    vertical-align: super;
+    margin-right: 5px;
+}
+
+/* Hover Effect: L'effet Wow */
+.nav-link::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -15px;
+    width: 0;
+    height: 1px;
+    background: #c5a059;
+    transition: width 0.4s ease;
+}
+
+.nav-link:hover {
+    color: #fff;
+    padding-left: 10px;
+}
+
+.nav-link:hover::before {
+    width: 20px;
+}
+
+/* Cart Button - Cyber Luxury */
+.cart-trigger {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 10px 20px;
+    border-radius: 0; /* Square for more luxury feel */
+    color: #fff;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: 0.4s;
+}
+
+.cart-trigger:hover {
+    border-color: #fff;
+    background: #fff;
+    color: #000;
+}
+
+.cart-count {
+    margin-left: 10px;
+    font-weight: 900;
+    color: #c5a059;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .nav-left, .nav-right { display: none; }
+    .nav-wrapper { grid-template-columns: 1fr; text-align: center; }
+}
+
+
+
+
+
+
+
+
+
+
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px; /* Caché par défaut */
+    width: 350px;
+    height: 100%;
+    background: rgba(10, 10, 10, 0.98);
+    backdrop-filter: blur(20px);
+    z-index: 10000;
+    transition: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cart-sidebar.active { right: 0; }
+
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    z-index: 9999;
+}
+
+.cart-overlay.active { display: block; }
+
+/* Cart Sidebar Header */
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cart-header h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #d4af37;
+    margin: 0;
+}
+
+.close-sidebar {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 5px;
+    transition: 0.3s;
+}
+
+.close-sidebar:hover {
+    color: #d4af37;
+}
+
+/* Cart Items */
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cart-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.cart-item-details {
+    flex: 1;
+}
+
+.cart-item-details h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 5px 0;
+    color: white;
+}
+
+.cart-item-details p {
+    font-size: 0.9rem;
+    color: #d4af37;
+    margin: 0;
+}
+
+.cart-item-quantity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.quantity-btn:hover {
+    background: #d4af37;
+    color: black;
+}
+
+.cart-item-total {
+    font-weight: 600;
+    color: #d4af37;
+}
+
+.remove-item {
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 5px;
+    transition: 0.3s;
+}
+
+.remove-item:hover {
+    color: #ff6b6b;
+}
+
+/* Cart Footer */
+.cart-footer {
+    padding: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.cart-total span:first-child {
+    color: white;
+}
+
+.cart-total span:last-child {
+    color: #d4af37;
+}
+
+/* Style des items dans le panier */
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 5px; }
+
+.btn-checkout {
+    width: 100%;
+    background: white;
+    color: black;
+    border: none;
+    padding: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-checkout:hover { background: #c5a059; color: white; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Hamburger Icon Style */
+.menu-trigger {
+    cursor: pointer;
+    z-index: 10001;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+}
+.menu-trigger .line {
+    width: 30px;
+    height: 1px;
+    background: white;
+    transition: 0.4s;
+}
+
+/* Full Menu Overlay */
+.full-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #050505;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: circle(0% at 100% 0%); /* Animation dkhla s3iba */
+    transition: clip-path 1s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.full-menu.active {
+    clip-path: circle(150% at 100% 0%);
+}
+
+.menu-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 80%;
+    align-items: center;
+}
+
+/* Ktaba dial l-menu */
+.menu-links {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.m-link {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    text-decoration: none;
+    color: white;
+    font-weight: 900;
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: 0.8s;
+}
+
+.full-menu.active .m-link {
+    opacity: 1;
+    transform: translateX(0);
+    transition-delay: calc(0.1s * var(--i));
+}
+
+.m-link span {
+    font-size: 14px;
+    font-family: 'Inter';
+    color: #c5a059;
+    margin-right: 20px;
+}
+
+.m-link:hover {
+    padding-left: 20px;
+    color: #c5a059;
+}
+
+/* Visual Image in Menu */
+.menu-visual img {
+    width: 80%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 5px;
+    filter: grayscale(100%) brightness(0.6);
+    transition: 1s;
+}
+
+.full-menu.active .menu-visual img {
+    filter: grayscale(0%) brightness(1);
+}
+
+.close-btn {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    font-size: 50px;
+    cursor: pointer;
+    color: white;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .menu-content { grid-template-columns: 1fr; }
+    .menu-visual { display: none; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Style l-Bouton b l-itar li kiy-ch3el */
+.btn-add-cart {
+    width: 100%;
+    background: transparent;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.8); /* Itar biad */
+    padding: 12px 0;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    /* Animation dial l-brion */
+    animation: glowBreath 3s infinite ease-in-out;
+}
+
+/* Animation dial kiy-ch3el o kiy-tfa b-chwiya */
+@keyframes glowBreath {
+    0%, 100% {
+        border-color: rgba(255, 255, 255, 0.2);
+        box-shadow: 0 0 5px rgba(255, 255, 255, 0);
+    }
+    50% {
+        border-color: rgba(255, 255, 255, 1);
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+    }
+}
+
+/* Hover effect: fach t-7et s-souris */
+.btn-add-cart:hover {
+    background: white;
+    color: black;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+    transform: translateY(-2px);
+    animation: none; /* Kat-hbes l-animation fach t-hoveri */
+}
+
+/* Khet kiy-dwez (Shine effect) kola 4 seconds */
+.btn-add-cart::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+    );
+    transform: skewX(-25deg);
+    transition: 0.5s;
+}
+
+.btn-add-cart:hover::before {
+    animation: shine 0.8s forwards;
+}
+
+@keyframes shine {
+    100% {
+        left: 150%;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+.cart-toast {
+    position: fixed;
+    top: -100px; /* Hidden initially */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 99999;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 15px 25px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5), 0 0 15px rgba(255,255,255,0.1);
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    min-width: 300px;
+}
+
+.cart-toast.active {
+    top: 30px; /* Slide down */
+}
+
+.toast-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.toast-img-box img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+}
+
+.toast-text h4 {
+    font-size: 14px;
+    font-weight: 900;
+    margin: 0;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+.toast-text p {
+    font-size: 12px;
+    color: #c5a059; /* Gold */
+    margin: 2px 0 0 0;
+}
+
+/* Progress bar l-teht */
+.toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background: rgba(255,255,255,0.1);
+    border-radius: 0 0 15px 15px;
+    overflow: hidden;
+}
+
+.toast-progress::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #fff; /* White glow progress */
+    animation: progress 3s linear forwards;
+}
+
+@keyframes progress {
+    from { width: 100%; }
+    to { width: 0%; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.cart-toast {
+    position: fixed;
+    top: -100px; /* Hidden initially */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 99999;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 15px 25px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5), 0 0 15px rgba(255,255,255,0.1);
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    min-width: 300px;
+}
+
+.cart-toast.active {
+    top: 30px; /* Slide down */
+}
+
+.toast-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.toast-img-box img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+}
+
+.toast-text h4 {
+    font-size: 14px;
+    font-weight: 900;
+    margin: 0;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+.toast-text p {
+    font-size: 12px;
+    color: #c5a059; /* Gold */
+    margin: 2px 0 0 0;
+}
+
+/* Progress bar l-teht */
+.toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background: rgba(255,255,255,0.1);
+    border-radius: 0 0 15px 15px;
+    overflow: hidden;
+}
+
+.toast-progress::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #fff; /* White glow progress */
+    animation: progress 3s linear forwards;
+}
+
+@keyframes progress {
+    from { width: 100%; }
+    to { width: 0%; }
+}
+
+
+
+
+
+
+
+.luxury-footer {
+    background-color: #000; /* K-7el ghameq */
+    color: #fff;
+    padding: 60px 20px 20px;
+    font-family: 'Playfair Display', serif; /* Font d l-luxury */
+    border-top: 1px solid #333;
+    text-align: center;
+}
+
+.footer-brand {
+    margin-bottom: 50px;
+}
+
+.footer-logo {
+    font-size: 3rem;
+    letter-spacing: 10px;
+    color: #fff;
+    margin-bottom: 10px;
+    font-weight: 400;
+}
+
+.footer-slogan {
+    font-size: 0.9rem;
+    letter-spacing: 4px;
+    color: #888;
+    text-transform: uppercase;
+}
+
+.footer-links-container {
+    display: flex;
+    justify-content: space-around;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    text-align: left;
+}
+
+.footer-column h3 {
+    color: #d4af37; /* Lon l-dhabi */
+    font-size: 1rem;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 12px;
+}
+
+.footer-column ul li a {
+    color: #bbb;
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 0.95rem;
+}
+
+.footer-column ul li a:hover {
+    color: #fff;
+}
+
+.social-icons a {
+    color: #fff;
+    margin-right: 20px;
+    font-size: 1.2rem;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    color: #d4af37;
+}
+
+.footer-bottom {
+    margin-top: 50px;
+    border-top: 1px solid #222;
+    padding-top: 20px;
+    font-size: 0.8rem;
+    color: #555;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* L-halat l-asliya: Footer mkhfi o hbat l-teht */
+.luxury-reveal {
+    opacity: 0 !important;
+    transform: translateY(100px) scale(0.95) !important;
+    filter: blur(10px); /* K-i-ban mdbbegh f l-owl */
+    transition: all 1.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    visibility: hidden;
+}
+
+/* Fach k-i-wsel lih s-scroll */
+.luxury-reveal.active {
+    opacity: 1 !important;
+    transform: translateY(0) scale(1) !important;
+    filter: blur(0);
+    visibility: visible;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* N-khbiw s-sujets f l-owl */
+.footer-brand, .footer-column {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+/* Fach l-footer k-i-welli active, k-n-tl3o kolchi */
+.luxury-reveal.active .footer-brand,
+.luxury-reveal.active .footer-column {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hna l-faza: Kol waħda k-t-t3etleh chwiya 3la l-khra */
+.luxury-reveal.active .footer-brand { transition-delay: 0.2s; }
+.luxury-reveal.active .footer-column:nth-child(2) { transition-delay: 0.4s; }
+.luxury-reveal.active .footer-column:nth-child(3) { transition-delay: 0.6s; }
+.luxury-reveal.active .footer-column:nth-child(4) { transition-delay: 0.8s; }
+
+
+
+
+/* L-blast fin ghadi i-t-7et l-bouton dial l-menu */
+.menu-trigger {
+    position: fixed; /* Bach i-bqa dima bayn m3a s-scroll */
+    top: 40px;
+    right: 40px; /* Blast modern 3la l-limen l-fouq */
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    z-index: 1000; /* Bach i-bqa fouq kolchi */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.5); /* Background mdbbegh khfif */
+    border-radius: 50%; /* Chkel dayer modern */
+    transition: all 0.4s ease;
+    border: 1px solid rgba(212, 175, 55, 0.3); /* Lon dhabi khfif */
+}
+
+.menu-trigger:hover {
+    background: #d4af37; /* K-i-welli dhabi melli t-7et 3lih s-sahm */
+    transform: scale(1.1);
+}
+
+/* Dok s-stora (Menu Lines) */
+.menu-trigger .line {
+    width: 25px;
+    height: 1px; /* S-stora rqaq b-zhaf bach i-banu pro */
+    background-color: #fff;
+    margin: 3px 0;
+    transition: all 0.4s ease;
+}
+
+.menu-trigger:hover .line {
+    background-color: #000; /* K-i-welli k-7el fouq l-back dhabi */
+}
+
+
+
+
+
+
+
+
+
+
+/* dek ktaba li kadoz diali /*
+
+
+
+/* Container l-waer b l-effet dial l-Glassmorphism */
+.luxury-marquee {
+    width: 100%;
+    background: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(20,20,20,1) 50%, rgba(0,0,0,1) 100%);
+    border-top: 1px solid rgba(212, 175, 55, 0.4); /* Idar dhabi r-qiq */
+    border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+    padding: 30px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    /* Effet dial l-glow (l-idā'a) */
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.1);
+}
+
+/* L-animation dial l-ktaba */
+.marquee-content {
+    display: inline-block;
+    animation: marquee-scroll 25s linear infinite;
+    will-change: transform;
+}
+
+/* Style dial l-ktaba b l-yed */
+.marquee-content span {
+    display: inline-block;
+    padding: 0 60px;
+    font-size: 2.2rem;
+    font-family: 'Dancing Script', cursive; /* Ktaba dial l-yed */
+    font-weight: 600;
+    
+    /* Effet dial l-lon d-dhabi li k-i-bri (Shine) */
+    background: linear-gradient(75deg, #d4af37 0%, #f9f1d2 50%, #d4af37 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 4s linear infinite;
+    
+    letter-spacing: 1px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+
+/* Animation dial s-scroll */
+@keyframes marquee-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* Animation dial d-dhahab k-i-bri */
+@keyframes shine {
+    to { background-position: 200% center; }
+}
+
+/* Effet dial l-hover: Fach t-7et s-sahm s-senta t-tqal */
+.luxury-marquee:hover .marquee-content {
+    animation-play-state: paused; /* L-client i-qra 3la khatro */
+    cursor: pointer;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* Container m-gadd b l-effet dial l-Fading */
+.luxury-marquee {
+    width: 100%;
+    background: #000;
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 30px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative; /* Darouri bach l-fading i-ched blasto */
+}
+
+/* L-fading f l-lisar o l-limen */
+.luxury-marquee::before,
+.luxury-marquee::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 250px; /* Had l-kbourya dial d-dbaba */
+    height: 100%;
+    z-index: 2;
+}
+
+.luxury-marquee::before {
+    left: 0;
+    background: linear-gradient(to right, black, transparent);
+}
+
+.luxury-marquee::after {
+    right: 0;
+    background: linear-gradient(to left, black, transparent);
+}
+
+/* Style dial l-ktaba (Infinite Shine) */
+.marquee-content span {
+    display: inline-block;
+    padding: 0 60px;
+    font-size: 2.5rem;
+    font-family: 'Dancing Script', cursive; 
+    font-weight: 600;
+    background: linear-gradient(75deg, #d4af37 0%, #f9f1d2 50%, #d4af37 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 4s linear infinite;
+    filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.2));
+}
+
+@keyframes shine {
+    to { background-position: 200% center; }
+}
+
+@keyframes marquee-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/*had dial dek leiba lilt7t*/
+.floating-cart {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 65px;
+    height: 65px;
+    background: #000;
+    border: 2px solid #d4af37; /* Idar dhabi */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 9999;
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Effet dial l-idā'a bhal l-chat */
+.floating-cart::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid #d4af37;
+    animation: pulse-gold 2s infinite;
+}
+
+@keyframes pulse-gold {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+.cart-icon-wrapper {
+    position: relative;
+    color: #d4af37;
+    font-size: 1.5rem;
+}
+
+/* Raqm dial l-produits f l-panier */
+.cart-badge {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    background: #d4af37;
+    color: #000;
+    font-size: 0.8rem;
+    font-weight: bold;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #000;
+}
+
+.floating-cart:hover {
+    transform: scale(1.1) translateY(-5px);
+    background: #d4af37;
+}
+
+.floating-cart:hover .cart-icon-wrapper {
+    color: #000;
+}
+
+
+
+
+
+
+/* --- Interactivité dyal l-Footer --- */
+.assistance-links li {
+    cursor: pointer !important;
+    list-style: none;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    color: #ffffff;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    opacity: 0.8;
+}
+
+.assistance-links li:hover {
+    color: #ffffff; /* Gold */
+    opacity: 1;
+    padding-left: 8px;
+}
+
+/* --- Modal Overlay (Glassmorphism) --- */
+.luxury-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000000;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(15px); /* Dbaba b-zaf dial l-fakhama */
+    animation: fadeIn 0.4s ease;
+}
+
+/* --- Modal Card Design --- */
+.modal-card {
+    background: #ffffff;
+    width: 90%;
+    max-width: 440px;
+    margin: 15vh auto;
+    padding: 60px 40px;
+    text-align: center;
+    border-radius: 40px; /* Rounded corners modern */
+    position: relative;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+    animation: luxuryEntry 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-divider {
+    width: 40px;
+    height: 1.5px;
+    background: #6d6c69;
+    margin: 0 auto 25px;
+}
+
+.modal-icon i {
+    font-size: 60px;
+    color: #111;
+    margin-bottom: 20px;
+    opacity: 0.9;
+}
+
+.modal-title-style {
+    font-family: 'Playfair Display', serif; /* Font dial l-luxury */
+    font-size: 2.4rem;
+    color: #111;
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+.modal-body-style {
+    font-family: 'Montserrat', sans-serif;
+    color: #444;
+    line-height: 1.8;
+    font-size: 1.05rem;
+    margin-bottom: 40px;
+}
+
+/* --- Luxury Button --- */
+.modal-btn {
+    background: #000;
+    color: #fff;
+    padding: 18px 60px;
+    border: none;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.modal-btn:hover {
+    background: #070606fa; /* Gold */
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(212, 175, 55, 0.3);
+}
+
+/* --- Close Button --- */
+.close-luxury {
+    position: absolute;
+    top: 25px; right: 30px;
+    font-size: 28px;
+    color: #ccc;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.close-luxury:hover { color: #111; transform: rotate(90deg); }
+
+/* --- Animations --- */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes luxuryEntry {
+    from { transform: translateY(50px) scale(0.95); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* Animation dial l-camion k-i-jri */
+@keyframes truckDrive {
+    0% { transform: translateX(-30px); opacity: 0; }
+    50% { transform: translateX(10px); opacity: 1; }
+    100% { transform: translateX(0); }
+}
+
+/* Had l-class ghadi n-7ettoha nishan f l-HTML */
+.animate-icon i {
+    display: inline-block;
+    animation: truckDrive 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    animation-delay: 0.5s; /* Bach t-tsenna d-dekhla dial l-modal */
+}
+
+/* Ila bghiti l-icon dial l-FAQ hta hiya t-welli t-t7errek (bhal k-t-t-neffess) */
+@keyframes pulseIcon {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.modal-card .fa-check-circle {
+    animation: pulseIcon 2s infinite ease-in-out;
+}

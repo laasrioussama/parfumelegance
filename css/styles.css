@@ -1,0 +1,321 @@
+
+:root {
+    --gold: #d4af37;
+    --glass: rgba(10, 10, 10, 0.6);
+}
+
+.ikon-nav {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 1100px;
+    height: 70px;
+    z-index: 9999;
+}
+
+.nav-container {
+    position: relative;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    background: var(--glass);
+    backdrop-filter: blur(25px) saturate(180%);
+    border: 0.5px solid rgba(255, 255, 255, 0.1);
+    border-radius: 100px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+/* Logo Style */
+.logo {
+    color: #fff;
+    font-weight: 900;
+    letter-spacing: 6px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+/* Links Animation */
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-item .dot {
+    width: 4px;
+    height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0);
+    transition: 0.4s;
+}
+
+.nav-item:hover {
+    color: #fff;
+    letter-spacing: 4px; /* K-t-t-fth l-ktiba fach k-t-hoveri */
+}
+
+.nav-item:hover .dot {
+    opacity: 1;
+    transform: scale(1.5);
+    box-shadow: 0 0 10px var(--gold);
+}
+
+/* Search Button dial l-Black Box */
+.search-btn {
+    position: relative;
+    color: #fff;
+    background: #fff;
+    color: #000;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.5s;
+}
+
+.search-btn:hover {
+    transform: scale(1.1) rotate(90deg);
+    background: var(--gold);
+}
+
+.search-btn i {
+    width: 18px;
+    stroke-width: 3px;
+}
+
+/* 1. L-nav f l-bidaya kat-koun sghira w mkhbiya */
+.ikon-nav {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.8) translateY(-20px);
+    animation: revealNav 1.2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+    animation-delay: 0.5s; /* K-t-tsenna chwiya bach s-site i-loadi */
+}
+
+/* 2. L-Keyframes dyal l-reveal */
+@keyframes revealNav {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) scale(0.8) translateY(-20px);
+        backdrop-filter: blur(0px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1) translateY(0);
+        backdrop-filter: blur(25px) saturate(180%);
+    }
+}
+
+/* 3. Animation dyal l-links wahed b wahed (Stagger) */
+.nav-item {
+    opacity: 0;
+    animation: revealItems 0.8s ease forwards;
+}
+
+.nav-item:nth-child(1) { animation-delay: 0.8s; }
+.nav-item:nth-child(2) { animation-delay: 1.0s; }
+.nav-item:nth-child(3) { animation-delay: 1.2s; }
+
+@keyframes revealItems {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+
+/*hadi dial landing page*/
+
+
+:root {
+    --gold: #d4af37;
+    --white: #ffffff;
+    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: #050505;
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+/* --- BACKGROUND DESIGN --- */
+.bg-wrapper {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+}
+
+.bg-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: blur(15px) brightness(0.3); /* Flou dial l-vibe l-waer */
+    transform: scale(1.1);
+}
+
+.bg-overlay {
+    position: absolute;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle, transparent 20%, #000 100%);
+    z-index: 1;
+}
+
+/* --- HEADER & ANIMATED NAV --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 8%;
+    animation: fadeInDown 1.2s ease-out;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    letter-spacing: 6px;
+    color: var(--gold);
+}
+
+.nav-link {
+    color: var(--white);
+    text-decoration: none;
+    margin-left: 40px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    position: relative;
+    padding-bottom: 5px;
+    transition: var(--transition);
+}
+
+/* Animation dial l-khat te7t l-menu */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0; height: 1px;
+    bottom: 0; left: 0;
+    background-color: var(--gold);
+    transition: var(--transition);
+}
+
+.nav-link:hover::after { width: 100%; }
+.nav-link:hover { color: var(--gold); }
+
+/* --- HERO SECTION --- */
+.hero-container {
+    height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-content {
+    animation: fadeInUp 1.5s ease-out;
+}
+
+.main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 8vw, 5.5rem);
+    letter-spacing: 18px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    letter-spacing: 6px;
+    color: var(--gold);
+    margin-bottom: 40px;
+    font-weight: 300;
+    text-transform: uppercase;
+}
+
+/* Luxury Button */
+.btn-main {
+    padding: 15px 45px;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.05);
+    transition: var(--transition);
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.btn-main:hover {
+    background: var(--white);
+    color: #000;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+/* --- ANIMATIONS KEYFRAMES --- */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+
+
+
+
+
+
+#user-logged {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#user-name-display {
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logout-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #888;
+    padding: 6px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.7rem;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: rgba(197, 160, 89, 0.1);
+    border-color: var(--gold);
+    color: white;
+}

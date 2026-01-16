@@ -1,0 +1,202 @@
+/* 1. Definir l-animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 2. Appliquer l-animation 3la l-ktaba */
+.hero-text h1 {
+    opacity: 0; /* Kat-koun mkhbiya f l-owl */
+    animation: fadeInUp 1.5s ease-out forwards;
+    animation-delay: 0.3s; /* Kat-tsenno chwiya 3ad kat-ban */
+}
+
+.hero-text p {
+    opacity: 0;
+    animation: fadeInUp 1.5s ease-out forwards;
+    animation-delay: 0.8s; /* Kat-tla3 mor l-unwan b chwiya bach i-ji d-dekor wa3er */
+}
+
+/* Ila drti l-divider (dak l-khat l-gold) hta hwa */
+.divider-gold {
+    opacity: 0;
+    animation: fadeInUp 1.5s ease-out forwards;
+    animation-delay: 0.6s;
+}
+
+
+
+
+
+/* Animation dial t-swira dial l-khlfiya */
+@keyframes heroBgEntrance {
+    from {
+        opacity: 0;
+        transform: scale(1.2); /* Kat-bdaw kbira chwiya */
+        filter: blur(20px) brightness(0); /* Kat-bda b-blur ktir o d-dlam */
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.1); /* Kat-hbet l-scale l-3adi (li fih blur sghir) */
+        filter: blur(10px) brightness(0.3); /* L-effect li bghiti f l-asl */
+    }
+}
+
+/* Appliquer l-animation 3la l-background image */
+.hero-bg-image {
+    opacity: 0;
+    animation: heroBgEntrance 2.5s ease-out forwards; /* 2.5s bach t-ji t-qila o luxury */
+}
+
+/* T-akad men l-ktaba hta hiya t-ji m-nasqa */
+.hero-text h1 {
+    opacity: 0;
+    animation: fadeInUp 1.5s ease-out forwards;
+    animation-delay: 1s; /* Kat-tsenna t-swira t-ban chwiya 3ad kat-tla3 l-ktaba */
+}
+
+.hero-text p {
+    opacity: 0;
+    animation: fadeInUp 1.5s ease-out forwards;
+    animation-delay: 1.5s;
+}
+
+
+
+
+
+
+
+/* L-khlfya dial l-blur pro */
+.modal-backdrop {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #000; /* Deep matte black */
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(12px); /* Blur as specified */
+}
+
+/* L-Karta Black Box */
+.success-card {
+    background: #0d0d0d; 
+    border: 1px solid #D4AF37; /* Gold border commerciale */
+    padding: 45px 30px; 
+    border-radius: 25px;
+    text-align: center; 
+    max-width: 420px; 
+    width: 90%; 
+    box-shadow: 0 0 50px rgba(212, 175, 55, 0.2);
+    /* D-dkhla l-wa3ra */
+    animation: zoomReveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes zoomReveal {
+    0% { opacity: 0; transform: scale(0.7) translateY(50px); filter: blur(10px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+}
+
+/* Icon Check k-t-t-nafess */
+.modal-icon {
+    width: 80px; height: 80px;
+    background: #D4AF37; 
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 25px;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+    animation: pulseCheck 2s infinite;
+}
+
+@keyframes pulseCheck {
+    0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+}
+
+.modal-title { color: #D4AF37; font-size: 26px; margin-bottom: 15px; font-family: 'Serif', serif; }
+.modal-message { color: #fff; font-size: 16px; line-height: 1.5; margin-bottom: 30px; }
+
+/* Bouton D'ACCORD Wa3er */
+.modal-btn {
+    background: #D4AF37; 
+    color: #000; 
+    border: none; 
+    padding: 15px 50px; 
+    border-radius: 5px;
+    font-weight: bold; 
+    cursor: pointer; 
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.modal-btn:hover { background: #fff; transform: translateY(-2px); }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* L-khlefya li kat-flouta */
+.modal-backdrop {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(15px); /* Glassmorphism effect wa3er */
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: 0.4s all;
+    z-index: 9999;
+}
+
+.modal-backdrop.active { opacity: 1; pointer-events: auto; }
+
+/* La boite premium */
+.error-card {
+    background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+    border: 1px solid rgba(212, 175, 55, 0.3); /* Dhbi khfif */
+    padding: 40px; border-radius: 20px; text-align: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+    transform: translateY(30px); transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-backdrop.active .error-card { transform: translateY(0); }
+
+.error-icon {
+    width: 60px; height: 60px; border: 2px solid #D4AF37;
+    border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; margin: 0 auto 20px;
+    color: #D4AF37; font-size: 24px;
+    animation: pulseGold 2s infinite;
+}
+
+.error-btn {
+    background: #D4AF37; color: #000; border: none;
+    padding: 12px 35px; border-radius: 50px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 1px;
+    cursor: pointer; transition: 0.3s;
+}
+
+.error-btn:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(212, 175, 55, 0.4); }
+
+@keyframes pulseGold {
+    0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+    70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+}

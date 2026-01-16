@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Panier Prestige | Dior Style</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root { --gold: #D4AF37; --dark: #0a0a0a; }
+
+        body {
+            margin: 0; padding: 0;
+            background-color: var(--dark);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .serif { font-family: 'Playfair Display', serif; }
+
+        /* --- 1. Background Photo Flou & Animé --- */
+        .bg-video-style {
+            position: fixed; top: -5%; left: -5%; width: 110%; height: 110%;
+            background-image: url('image/parfum\ 33.jpg'); /* Image Prestige */
+            background-size: cover;
+            background-position: center;
+            filter: blur(15px) brightness(0.25) contrast(1.2);
+            z-index: -2;
+            animation: slowMove 25s ease-in-out infinite alternate;
+        }
+
+        @keyframes slowMove {
+            0% { transform: scale(1) translate(0, 0); }
+            100% { transform: scale(1.1) translate(-2%, -2%); }
+        }
+
+        .overlay-vignette {
+            position: fixed; inset: 0;
+            background: radial-gradient(circle at center, transparent 20%, rgba(0,0,0,0.85) 100%);
+            z-index: -1;
+        }
+
+        /* --- 2. Animations Marquee (Bandeau) --- */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee { display: inline-flex; animation: marquee 30s linear infinite; }
+
+        /* --- 3. Design Glassmorphism & Gold --- */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .glass-panel:hover { border-color: var(--gold); box-shadow: 0 0 30px rgba(212, 175, 55, 0.1); }
+
+        /* --- 4. Bouton Commercial Shiny --- */
+        .btn-luxe {
+            background: var(--gold);
+            color: black;
+            font-weight: 700;
+            letter-spacing: 0.3em;
+            position: relative; overflow: hidden;
+            transition: 0.5s;
+        }
+        .btn-luxe::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+            transition: 0.5s;
+        }
+        .btn-luxe:hover::before { left: 150%; transition: 0.8s; }
+        .btn-luxe:hover { transform: scale(1.03); box-shadow: 0 0 40px rgba(212, 175, 55, 0.3); }
+
+        /* Scrollbar custom */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: var(--gold); }
+    </style>
+</head>
+<body>
+
+    <div class="bg-video-style"></div>
+    <div class="overlay-vignette"></div>
+
+    <div class="bg-[#D4AF37] text-black py-2 overflow-hidden sticky top-0 z-50">
+        <div class="animate-marquee whitespace-nowrap">
+            <span class="text-[10px] font-bold tracking-[0.5em] uppercase mx-12">💎 LIVRAISON GRATUITE SUR TOUT LE MAROC — EXPÉDITION EN 24H 💎</span>
+            <span class="text-[10px] font-bold tracking-[0.5em] uppercase mx-12">💎 LIVRAISON GRATUITE SUR TOUT LE MAROC — EXPÉDITION EN 24H 💎</span>
+        </div>
+    </div>
+
+    <main class="container mx-auto px-4 py-16 max-w-6xl">
+        
+        <header class="text-center mb-24" data-aos="fade-up">
+            <p class="text-[#D4AF37] text-[11px] tracking-[0.6em] uppercase mb-4">Votre Sélection Exclusive</p>
+            <h1 class="serif text-5xl md:text-7xl uppercase tracking-tighter">Mon Panier</h1>
+            <div class="w-20 h-[1px] bg-[#D4AF37] mx-auto mt-8 opacity-40"></div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+            
+            <div class="lg:col-span-8 space-y-10" data-aos="fade-right" id="cart-items-container">
+                <!-- Cart items will be loaded here dynamically -->
+            </div>
+
+               
+                </div>
+            </div>
+
+            <div class="lg:col-span-4" data-aos="fade-left">
+                <div class="glass-panel p-10 sticky top-28 shadow-2xl">
+                    <h2 class="serif text-xl mb-12 uppercase tracking-[0.3em] border-b border-white/5 pb-6 text-center">Récapitulatif</h2>
+                    
+                    <div class="space-y-8 mb-12">
+                        <div class="flex justify-between text-[11px] tracking-[0.3em] text-zinc-500 uppercase">
+                            <span>Sous-total</span>
+                            <span class="text-white">1.450 MAD</span>
+                        </div>
+                        <div class="flex justify-between text-[11px] tracking-[0.3em] text-zinc-500 uppercase font-bold">
+                            <span>Livraison</span>
+                            <span class="text-green-500 italic">Offerte</span>
+                        </div>
+                        <div class="h-[1px] bg-white/5"></div>
+                        <div class="flex justify-between items-center pt-2">
+                            <span class="serif text-xl uppercase tracking-tighter italic">Total</span>
+                            <span class="text-[#D4AF37] text-3xl font-bold tracking-tighter">1.450 MAD</span>
+                        </div>
+                    </div>
+
+                    <button id="checkout-btn" class="w-full btn-luxe py-6 text-[10px] uppercase shadow-2xl mb-10">
+                        Passer à la commande
+                    </button>
+
+                    <div class="space-y-6 text-center">
+                        <div class="flex items-center justify-center gap-3">
+                            <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse shadow-[0_0_10px_#22c55e]"></span>
+                            <p class="text-[9px] tracking-[0.3em] uppercase text-zinc-500">Paiement à la livraison • 24h Expédition</p>
+                        </div>
+                        <div class="flex justify-center gap-6 opacity-20 grayscale brightness-200">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" class="h-3">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" class="h-3">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" class="h-5">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="mt-40 border-t border-white/5 py-28 bg-black text-center" data-aos="fade-up">
+        <h2 class="serif text-5xl mb-3 tracking-[0.4em] uppercase">ELEGANCE</h2>
+        <p class="text-[10px] tracking-[1.2em] text-zinc-800 uppercase mb-20">Prestige Edition</p>
+        
+        <div class="flex flex-wrap justify-center gap-14 text-[9px] tracking-[0.4em] uppercase text-zinc-600 mb-16 font-semibold">
+            <a href="index.html" class="hover:text-[#D4AF37] transition duration-500">Home</a>
+            <a href="produit.html" class="hover:text-[#D4AF37] transition duration-500">Collections</a>
+            <a href="contact.html" class="hover:text-[#D4AF37] transition duration-500">Comtact</a>
+        </div>
+        
+        <p class="text-[9px] text-zinc-800 tracking-[0.5em] uppercase">© 2026 ÉLÉGANCE MAROC. CRÉATION EXCLUSIVE.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1500, once: true });
+
+        // Cart functionality
+        function loadCart() {
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            const cartContainer = document.getElementById("cart-items-container");
+            const subtotalElement = document.querySelector(".space-y-8 .text-white");
+            const totalElement = document.querySelector(".text-3xl.font-bold");
+
+            if (cart.length === 0) {
+                cartContainer.innerHTML = '<p class="text-center text-zinc-500">Votre panier est vide.</p>';
+                subtotalElement.textContent = '0.00 MAD';
+                totalElement.textContent = '0.00 MAD';
+                return;
+            }
+
+            let subtotal = 0;
+            cartContainer.innerHTML = '';
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+
+                const itemElement = document.createElement('div');
+                itemElement.className = 'glass-panel p-8 flex flex-col md:flex-row gap-10 items-center group relative';
+                itemElement.innerHTML = `
+                    <div class="w-36 h-48 overflow-hidden bg-zinc-900 shadow-2xl">
+                        <img src="${item.image}" alt="${item.name}"
+                             class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000">
+                    </div>
+
+                    <div class="flex-1 text-center md:text-left">
+                        <div class="flex justify-between items-start">
+                            <h2 class="serif text-2xl uppercase tracking-[0.1em] mb-2">${item.name}</h2>
+                            <button class="text-zinc-800 hover:text-white transition remove-item" data-index="${index}">✕</button>
+                        </div>
+                        <p class="text-[10px] text-[#D4AF37] tracking-[0.4em] uppercase mb-8 italic">Produit Prestige</p>
+
+                        <div class="flex items-center justify-center md:justify-start gap-12">
+                            <div class="flex border border-white/10 text-xs bg-black/40">
+                                <button class="px-5 py-2 hover:bg-white/5 transition decrease-qty" data-index="${index}">-</button>
+                                <span class="px-8 py-2 border-x border-white/10 font-bold quantity">${item.quantity}</span>
+                                <button class="px-5 py-2 hover:bg-white/5 transition increase-qty" data-index="${index}">+</button>
+                            </div>
+                            <span class="text-2xl serif tracking-widest item-total">${itemTotal.toFixed(2)} MAD</span>
+                        </div>
+                    </div>
+                `;
+                cartContainer.appendChild(itemElement);
+            });
+
+            subtotalElement.textContent = subtotal.toFixed(2) + ' MAD';
+            totalElement.textContent = subtotal.toFixed(2) + ' MAD';
+
+            // Add event listeners for quantity buttons and remove buttons
+            document.querySelectorAll('.decrease-qty').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = e.target.dataset.index;
+                    updateQuantity(index, -1);
+                });
+            });
+
+            document.querySelectorAll('.increase-qty').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = e.target.dataset.index;
+                    updateQuantity(index, 1);
+                });
+            });
+
+            document.querySelectorAll('.remove-item').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = e.target.dataset.index;
+                    removeItem(index);
+                });
+            });
+        }
+
+        function updateQuantity(index, change) {
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            if (cart[index]) {
+                cart[index].quantity += change;
+                if (cart[index].quantity <= 0) {
+                    cart.splice(index, 1);
+                }
+                localStorage.setItem("cart", JSON.stringify(cart));
+                loadCart();
+                updateCartCount();
+            }
+        }
+
+        function removeItem(index) {
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            cart.splice(index, 1);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            loadCart();
+            updateCartCount();
+        }
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            // Update floating cart count if exists
+            const cartCountElement = document.getElementById("cart-count");
+            if (cartCountElement) {
+                cartCountElement.textContent = totalItems;
+            }
+        }
+
+        // Load cart on page load
+        document.addEventListener("DOMContentLoaded", function () {
+            loadCart();
+            updateCartCount();
+        });
+    </script>
+</body>
+<script src="./panier.js"></script>
+</html>
